@@ -359,6 +359,77 @@ print(node1.left.left.data, node1.left.right.data, node1.right.left.data)
     1. EnQueue
     2. DeQueue
 
+```python
+# Queue 초기화 함수
+def init_queue(size):
+    global print_q, front, rear
+    print_q = [None] * size
+    # front=rear=-1 이렇게 하면 안됨
+    front = -1
+    rear = -1
+    return print("큐 초기화 완료! 큐의 크기: " + str(size))
+
+def enqueue(data):
+    global rear
+    if if_queue_full():
+        return print("큐가 가득 찼습니다!")
+    else:
+        rear += 1
+        print_q[rear] = data
+        return print("현재 rear: " + str(rear))
+
+def dequeue():
+    global front
+    if if_queue_empty():
+        return print("큐가 비어있습니다! 삭제할 데이터가 없습니다.")
+    front += 1
+    temp = print_q[front]
+    print_q[front] = None
+    return temp
+
+def peek():
+    global front
+    if if_queue_empty():
+        return print("큐가 비어있습니다! peek 불가!")
+    else:
+        temp = print_q[front + 1]
+        return temp
+
+def if_queue_empty():
+    global front, rear
+    if front == rear:
+        return True
+    else:
+        return False
+
+def if_queue_full():
+    global rear
+    if rear == len(print_q) - 1:
+        return True
+    else:
+        return False
+
+def print_queue():
+    print("=== 큐 상태 ===")
+    print("큐의 크기: " + str(len(print_q)))
+    for i in range(len(print_q)):
+        print(print_q[i])
+    print("현재 front: " + str(front))
+    print("현재 rear: " + str(rear))
+    print("==============")
+
+init_queue(5)
+enqueue("커피")
+enqueue("우유")
+enqueue("주스")
+enqueue("물")
+enqueue("콜라")
+print("=== 함수 호출 전 ===")
+print(peek())
+print("=== 함수 호출 후 ===")
+print_queue()
+```
+
 ----
 ----
 ----
@@ -398,7 +469,8 @@ peek()
 ---
 프린터버퍼
 
-웹브라우저: 파싱/파서(문서를 사람이 볼 수 있게 변화) | (stack) URL 히스토리 기능
+- 웹브라우저: 파싱/파서(문서를 사람이 볼 수 있게 변화) | (stack) URL 히스토리 기능
+- 인터프리터: 스크립트 컴파일
 
 - API
 ---
@@ -409,8 +481,260 @@ webbrowser.open("https://www.hanbit.co.kr")
 ```
 
 ---
-인터프리터: 스크립트 컴파일
+- 1
+```python
+# Stack의 초기화
+# index  0     1     2     3     4
+stack = [None, None, None, None, None]
+top = -1
+
+# 스택 상태 출력(프린트 함수)
+def print_stack():
+    print("=== 스택 상태 ===")
+# range(start,end,step): start 부터 end까지 step만큼 증가/감소
+# for i in range(top, -1, -1):
+    for i in range(len(stack) - 1, -1, -1): #len(stack)에서 -1을 한 이유는 index가 4까지라
+        print(stack[i])
+    print("================")
+
+# Stack 초기화 함수
+def init_stack(size):
+    global stack, top
+    stack = [None] * size
+    top = -1
+    return print("스택 초기화 완료! 스택의 크기: " + str(size))
+
+# Push 함수
+def push(data):
+    global top
+    top += 1
+    stack[top] = data
+    return print("현재 top: " + str(top))
+
+def pop():
+    global top
+    data = stack[top]
+    stack[top] = None
+    top -= 1
+    return print("Pop된 데이터: " + str(data) + ", 현재 top: " + str(top))
+
+
+# Stack 초기화
+init_stack(7)
+
+print_stack()
+
+# Push
+push("커피")
+push("녹차")
+push("꿀물")
+push("레몬차")
+## -1 + 1 = top /데이터를 먼저 저장해야 pop에서 데이터를 안 잃어버림(?)
+#top += 1
+#stack[top] = "커피" #현재 top은 0임. index 0을 찾아가
+#top += 1
+#stack[top] = "녹차" #현재 top은 1임. index 1을 찾아가
+#top += 1
+#stack[top] = "꿀물" #현재 top은 2임. index 2을 찾아가
+
+print_stack()
+#print("=== 스택 상태 ===")
+## range(start,end,step): start 부터 end까지 step만큼 증가/감소
+## for i in range(top, -1, -1):
+#for i in range(len(stack) - 1, -1, -1): 
+#    print(stack[i])
+
+# Pop
+pop()
+#data = stack[top] #데이터 저장
+#stack[top] = None #None으로 초기화
+#top -= 1
+#print(f"Pop된 데이터: " + str(data))
+
+print_stack()
+# print("=== 스택 상태 ===")
+## range(start,end,step): start 부터 end까지 step만큼 증가/감소
+## for i in range(top, -1, -1):
+# for i in range(len(stack) - 1, -1, -1): #len(stack)에서 -1을 한 이유는 index가 4까지라
+#    print(stack[i])
+```
 ---
+- 2
+```python
+# Stack의 초기화
+# index  0     1     2     3     4
+stack = [None, None, None, None, None]
+top = -1
+
+# Stack 초기화 함수
+def init_stack(size):
+    global stack, top
+    stack = [None] * size
+    top = -1
+    return print("스택 초기화 완료! 스택의 크기: " + str(size))
+
+# Push 함수
+def push(data):
+    global top
+    if is_stack_full():
+        return print("스택이 가득 찼습니다!")
+    else:
+        top += 1
+        stack[top] = data
+        return print("현재 top: " + str(top))
+
+# Pop 함수
+def pop():
+    global top
+    data = stack[top]
+    stack[top] = None
+    top -= 1
+    return print("Pop된 데이터: " + str(data) + ", 현재 top: " + str(top))
+
+# Stack Full Check
+def is_stack_full():
+    global top
+    if top == len(stack) - 1:
+        return True
+    else:
+        return False
+
+# 스택 상태 출력(프린트 함수)
+def print_stack():
+    print("=== 스택 상태 ===")
+# range(start,end,step): start 부터 end까지 step만큼 증가/감소
+# for i in range(top, -1, -1):
+    for i in range(len(stack) - 1, -1, -1): #len(stack)에서 -1을 한 이유는 index가 4까지라
+        print(stack[i])
+    print("================")
+
+# Stack 초기화
+init_stack(7)
+
+print_stack()
+
+# Push
+push("커피")
+push("녹차")
+push("꿀물")
+push("레몬차")
+push("오렌지주스")
+push("밀크티")
+push("아이스티")
+
+push("콜라")
+
+print_stack()
+
+# Pop
+pop()
+
+print_stack()
+```
+---
+- 3
+```python
+# Stack의 초기화
+# index  0     1     2     3     4
+stack = [None, None, None, None, None]
+top = -1
+
+# Stack 초기화 함수
+def init_stack(size):
+    global stack, top
+    stack = [None] * size
+    top = -1
+    return print("스택 초기화 완료! 스택의 크기: " + str(size))
+
+# Push 함수
+def push(data):
+    global top
+    if is_stack_full():
+        return print("스택이 가득 찼습니다!")
+    else:
+        top += 1
+        stack[top] = data
+        return print("현재 top: " + str(top))
+
+# Pop 함수
+def pop():
+    global top
+    if is_stack_empty():
+        return print("스택이 가득 찼습니다!")
+    else:
+        data = stack[top]
+        stack[top] = None
+        top -= 1
+        return print("Pop된 데이터: " + str(data) + ", 현재 top: " + str(top))
+
+# peek 함수
+def peek():
+    global top
+    if is_stack_empty():
+        return print("스택이 비어있습니다! peek불가!")
+    else:
+        return print("?")
+
+# Stack Full Check
+def is_stack_full():
+    global top
+    if top == len(stack) - 1:
+        return True
+    else:
+        return False
+
+# Stack Empty Check
+def is_stack_empty():
+    global top
+    if top == -1:
+        return True
+    else:
+        return False
+
+# 스택 상태 출력(프린트 함수)
+def print_stack():
+    print("=== 스택 상태 ===")
+# range(start,end,step): start 부터 end까지 step만큼 증가/감소
+# for i in range(top, -1, -1):
+    for i in range(len(stack) - 1, -1, -1): #len(stack)에서 -1을 한 이유는 index가 4까지라
+        print(stack[i])
+    print("================")
+
+# Stack 초기화
+init_stack(7)
+
+print_stack()
+
+# Push
+push("커피")
+push("녹차")
+push("꿀물")
+push("레몬차")
+push("오렌지주스")
+push("밀크티")
+push("아이스티")
+
+push("콜라")
+
+print_stack()
+
+peek() # 아이스티
+
+# Pop
+pop()
+pop()
+pop()
+pop()
+pop()
+pop()
+pop()
+
+pop()
+
+peek() # 스택이 비어있습니다!
+
+print_stack()
+```
 
 ----
 ----
@@ -504,6 +828,77 @@ ___
 3. #### 원형 연결 리스트
     - 장점(?): 오버헤드 발생(X)
     - 단점: current 순서대로 찾음(삭제)
+---
+
+```python
+#Node 클래스 정의
+class Node:
+    def __init__(self): #(self, data)으로 사용하면, 입력하는 것(?)이 데이터라는 것을 알림.
+        self.data = None
+        self.link = None
+        # 메모리 안에 있는 주소는 우리가 알수는 없으니, link
+
+def print_nodes(start):
+    current = start
+    if current == None: # is None도 가능함.
+        return
+    print(current.data, end=' ')
+    while current.link != None: # is not None > != None
+        current = current.link
+        print(current.data, end=' ')
+    print() # <- current.data
+
+def insertNode(findData, insertData):
+    global memory, head, current, pre
+    current = head
+    if current.data == findData:
+        node = Node()
+        node.data = insertData
+        node.link = head
+        head = node
+        return
+    current = head
+    while current.link != None:
+        pre = current
+        current = current.link
+        if current.data == findData:
+            node = Node()
+            node.data = insertData
+            node.link = current
+            pre.link = node
+            return
+
+    node = Node()
+    node.data = insertData
+    current.link = node
+
+# 전역 변수 선언
+memory = [] #노드 저장(23번에 생성된 노드)
+head, current, pre = None, None, None
+dataArray = ["다현", "정연", "쯔위", "사나", "지효"]
+
+if __name__ == "__main__":
+    node = Node() #노드 생성
+    node.data = dataArray[0] #첫 번째 노드에 데이터 저장
+    head = node #head가 첫 번째 노드를 가리킴
+    memory.append(node) #메모리에 노드 저장
+
+    for data in dataArray[1:]: #두 번째 이후 노드
+        pre = node #이전 노드 지정(?)
+        node = Node() #새로운 노드 생성
+        node.data = data #데이터 저장
+        pre.link = node #이전 노드의 링크를 새 노드로 연결
+        memory.append(node) #메모리에 노드 저장
+
+    print_nodes(head) #연결리스트 출력
+
+    insertNode("다현", "화사") #첫 번째 노드 앞에 삽입
+    print_nodes(head) #연결리스트 출력
+    insertNode("사나", "솔라") #중간 노드 앞에 삽입
+    print_nodes(head) #연결리스트 출력
+    insertNode("재남", "문별") #마지막 노드 뒤에 삽입
+    print_nodes(head) #연결리스트 출력
+```
 
 ----
 ----
@@ -511,17 +906,112 @@ ___
 -------------------------------------------------------
 # 10월1일(5주차)
 
-~~~
+
 1. 선형 리스트
-    ▶단점: 시간복잡도(늘어날수록 그만큼 시간이 기하급수적으로 늘어남/삽입,삭제를 할 때)
+    - 단점: 시간복잡도(늘어날수록 그만큼 시간이 기하급수적으로 늘어남/삽입,삭제를 할 때)
 2. 단순 연결 리스트
-    ▶ Node: data와 link가 연결된 것
-    ▶ link(주소)(None이 없으면 마지막 데이터(?))
-    ▶ append
-    ▶ 가비지 / 가비지 컬렉션
-    ▶ 디스크 조각모음
-    ▶ current노드는 첫번째 노드를 가리킴(?)
-~~~
+    - Node: data와 link가 연결된 것
+    - link(주소)(None이 없으면 마지막 데이터(?))
+    - append
+    - 가비지 / 가비지 컬렉션
+    - 디스크 조각모음
+    - current노드는 첫번째 노드를 가리킴(?)
+
+---
+```python
+class Node:
+    def __init__(self): #(self, data)으로 사용하면, 입력하는 것(?)이 데이터라는 것을 알림.
+        self.data = None
+        self.link = None
+
+# 노드 생성. 첫 번째 노드라서 link는 None으로 설정.
+node1 = Node() #node1 = Node("다현")으로도 사용 가능함.
+node1.data = "다현"
+
+node2 = Node()
+node2.data = "정연"
+node1.link = node2
+
+node3 = Node()
+node3.data = "쯔위"
+node2.link = node3
+
+node4 = Node()
+node4.data = "사나"
+node3.link = node4
+
+node5 = Node()
+node5.data = "지효"
+node4.link = node5
+#node5는 마지막 노드라서 link없다(?)
+
+print(node1.data, end=', ')
+print(node1.link.data, end=', ')
+print(node1.link.link.data, end=', ')
+print(node1.link.link.link.data, end=', ')
+print(node1.link.link.link.link.data, end=' ')
+#node1.다음으로 적혀진 link가 node2의 데이터 이고, 다음 link가 node3의 데이터임.
+#그래서, node1.link(node2).link(node3).link(node4).link(node5)인 것.
+#근데 이렇게 쓰면 노드가 많아질때 복잡해짐.
+
+#24시간 돌림(?): for문 / 언제 끝날지 모르는, 입력받을 때 까지 기다림: while문
+print("\n\n연결리스트 출력")
+current = node1
+print(current.data, end=', ')
+while current.link is not None: # is not None을 != None로도 사용 가능함.
+    current = current.link
+    print(current.data, end=', ')
+print(current.data)
+
+####
+
+new_node = Node()
+new_node.data = "재남"
+new_node.link = node3
+node2.link = new_node
+
+print("\n\n연결리스트 출력")
+current = node1
+print(current.data, end=', ')
+while current.link is not None: # is not None을 != None로도 사용 가능함.
+    current = current.link
+    print(current.data, end=', ')
+
+node2.link = node3
+del(new_node) #python은 객체 자체를 메모리에서 지워주진 않음(?)
+print("\n\n연결리스트 출력")
+current = node1
+print(current.data, end=', ')
+while current.link is not None: # is not None을 != None로도 사용 가능함.
+    current = current.link
+    print(current.data, end=', ')
+```
+
+---
+```python
+#kakao = []
+#kakao_len = len(kakao)
+#kakao.append("다현")
+#print(kakao)
+#kakao_len = len(kakao)
+#print(kakao_len)
+#kakao[kakao_len -1] = "정연"
+#print(kakao)
+#kakao[1] = "쯔위" #이건 오류 테스트한거
+
+kakao = []
+kakao_len = len(kakao)
+kakao.append("다현")
+kakao.append("정연")
+kakao.append("쯔위")
+kakao.append("사나")
+kakao.append("지효")
+
+for i in range(len(kakao)):
+    print(kakao[i], end=', ')
+
+print
+```
 
 ----
 ----
@@ -549,6 +1039,69 @@ ___
     ▶ --version
     ▶ -v
     ▶ 간혹 있는 경우( --v / -version )
+
+---
+```python
+#하나씩 밀어서? 오버라이트?
+#kakao = ["가나", "다라", "마바", "사아", "자차"]
+#print(kakao)
+#print(kakao[0])
+#print(kakao[4])
+#kakao.append(None)
+#print(kakao)
+#kakao[5] = "카타"
+#print(kakao)
+
+#kakao = ["가나", "다라", "마바", "사아", "자차"]
+#print(kakao)
+#kakao.append(None)
+#print(kakao)
+#kakao[5] = kakao[4]
+#kakao[4] = None
+#print(kakao)
+#kakao[4] = kakao[3]
+#kakao[3] = None
+#print(kakao)
+#kakao[3] = "삽입"
+#print(kakao)
+
+kakao = ["가나", "다라", "마바", "사아", "자차"]
+print(kakao)
+kakao.append(None)
+print(kakao)
+kakao[5] = kakao[4]
+kakao[4] = None
+print(kakao)
+kakao[4] = kakao[3]
+kakao[3] = None
+print(kakao)
+kakao[3] = "삽입"
+print(kakao)
+kakao[3] = None
+print(kakao)
+kakao[3] = kakao[4]
+kakao[4] = None
+print(kakao)
+kakao[4] = kakao[5]
+kakao[5] = None
+print(kakao)
+```
+
+---
+```python
+kakao = ["가나", "다라", "마바", "사아", "자차"]
+temp = kakao[4]
+print(kakao)
+kakao.append("삽입")
+print(kakao)
+kakao[4] = kakao[5]
+kakao[5] = temp
+temp = kakao[3]
+print(kakao)
+kakao[3] = kakao[4]
+kakao[4] = temp
+print(kakao)
+```
 
 ----
 ----
@@ -638,3 +1191,8 @@ print(f"{name}의 나이는 {age}살입니다.")
 # 9월3일(1주차)
 
 공부한 내용 요약
+
+---
+```python
+print("Hello, world")
+```
